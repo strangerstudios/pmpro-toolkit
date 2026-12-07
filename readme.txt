@@ -3,7 +3,7 @@ Contributors: strangerstudios, jessica o
 Tags: paid memberships pro, pmpro, debug, developer, toolkit
 Requires at least: 5.0
 Tested up to: 7.1
-Stable tag: 1.1.4
+Stable tag: 1.1.5
 
 Adds various tools and settings to aid in the development of Paid Memberships Pro enabled websites.
 
@@ -29,6 +29,9 @@ Features:
 Please post it in the issues section of GitHub and we'll fix it as soon as we can. Thanks for helping. https://github.com/strangerstudios/pmpro-toolkit/issues
 
 == Changelog ==
+= 1.1.5 - 2026-12-07 =
+* ENHANCEMENT: Checkout debug emails for submissions that fail the JavaScript check are now sent at most once per hour. Use the new `pmprodev_checkout_debug_js_throttle` filter to change this window. #79 (@flintfromthebasement)
+
 = 1.1.4 - 2026-09-29 =
 * SECURITY: Escaped values included in the checkout debug email. #76 (@dparker1005)
 * SECURITY: Improved sanitization and escaping throughout the plugin to resolve Plugin Check security findings. #75 (@dparker1005)
