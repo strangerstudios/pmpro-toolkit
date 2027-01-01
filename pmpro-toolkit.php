@@ -411,6 +411,25 @@ function pmprodev_plugin_row_meta( $links, $file ) {
 add_filter( 'plugin_row_meta', 'pmprodev_plugin_row_meta', 10, 2 );
 
 /**
+ * Add a link to the plugin action links.
+ *
+ * @since TBD
+ *
+ * @param array $links The existing plugin action links.
+ * @return array The updated plugin action links.
+ */
+function pmprodev_plugin_action_links( $links ) {
+	if ( defined( 'PMPRO_VERSION' ) && current_user_can( 'manage_options' ) ) {
+		$new_links = array(
+			'<a href="' . esc_url( admin_url( 'admin.php?page=pmpro-toolkit' ) ) . '">' . esc_html__( 'Toolkit Options', 'pmpro-toolkit' ) . '</a>',
+		);
+		$links = array_merge( $new_links, $links );
+	}
+	return $links;
+}
+add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), 'pmprodev_plugin_action_links' );
+
+/**
  * Enqueue scripts/styles on the frontend.
  *
  * @return void
